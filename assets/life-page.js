@@ -1,42 +1,12 @@
 // Page 1, the life side: the particle portrait turns into a globe, embers, then a brain,
 // while the sections scroll past. Data comes from life.js (window.LIFE).
-import { $, $$, reduced, fine, clamp, preloader, cursor, split, reveals, clocks, chapters, copyEmail, wipeTo, arriveWipe } from "./site.js";
+import { $, $$, reduced, fine, clamp, preloader, split, reveals, clocks, copyEmail, wipeTo, arriveWipe } from "./site.js";
 import { createOrb } from "./orb.js";
 
 const L = window.LIFE, IMG = window.IMG, C = L.countries;
 const small = () => innerWidth <= 760;
 const deg = Math.PI / 180;
 
-/* ---------- hero notes: draggable tags with a cursor, like a shared design file ---------- */
-const NOTES = [
-  { t: "13 countries", i: "world", c: "var(--ember)", d: [17, 30], m: [6, 30] },
-  { t: "Plays chess · try my bot", i: "chess-knight", c: "var(--bone)", d: [64, 22], m: [44, 22] },
-  { t: "10 km in 1:17", i: "run", c: "var(--gold)", d: [74, 47], m: [56, 40] },
-  { t: "200 km through Kudremukh", i: "bike", c: "var(--bone)", d: [68, 70], m: [30, 63] },
-  { t: "Avid cook · aspiring critic", i: "chef-hat", c: "var(--gold)", d: [12, 56], m: [4, 52] },
-  { t: "Builds AI agents", i: "sparkles", c: "var(--ember)", d: [24, 76], m: [50, 76] },
-];
-function buildNotes() {
-  const ul = $("#notes"), hero = $("#hello");
-  ul.innerHTML = NOTES.map((n, k) => {
-    const [x, y] = small() ? n.m : n.d;
-    return `<li style="--x:${x}%;--y:${y}%;--c:${n.c};--d:${(1.6 + k * 0.12).toFixed(2)}s" data-cursor="Drag"><svg class="ptr" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 1.5 L16 8 L9.6 9.8 L6.8 16.5 Z" fill="currentColor" stroke="#0c0b0a" stroke-width="1.2" stroke-linejoin="round"/></svg><span class="tag"><i class="ti ti-${n.i}" aria-hidden="true"></i>${n.t}</span><span class="sel" aria-hidden="true"></span></li>`;
-  }).join("");
-  $$("li", ul).forEach((li) => {
-    let sx, sy, ox, oy;
-    li.addEventListener("pointerdown", (e) => {
-      li.setPointerCapture(e.pointerId); li.classList.add("drag");
-      const r = hero.getBoundingClientRect(), lr = li.getBoundingClientRect();
-      sx = e.clientX; sy = e.clientY; ox = lr.left - r.left; oy = lr.top - r.top;
-    });
-    li.addEventListener("pointermove", (e) => {
-      if (!li.classList.contains("drag")) return;
-      li.style.left = `${ox + e.clientX - sx}px`; li.style.top = `${oy + e.clientY - sy}px`;
-    });
-    const end = () => li.classList.remove("drag");
-    li.addEventListener("pointerup", end); li.addEventListener("pointercancel", end);
-  });
-}
 
 /* ---------- atlas ---------- */
 const km = (a, b) => {
@@ -57,12 +27,11 @@ function showStop(i, orb) {
   if (i < 0) {
     intro.classList.remove("hide"); stop.classList.remove("show");
     orb && orb.set({ active: -1 });
-    $("#atlas-ghost").textContent = "Atlas";
+    $("#atlas-ghost").textContent = "Travel";
     return;
   }
   const c = C[i];
   intro.classList.add("hide"); stop.classList.add("show");
-  $("#stop-n").textContent = String(i + 1).padStart(2, "0");
   $("#stop-cont").textContent = c.continent;
   $("#stop-name").innerHTML = chars(c.name);
   $("#stop-tag").textContent = c.tagline;
@@ -73,8 +42,6 @@ function showStop(i, orb) {
   const f = c.facts[0];
   $("#stop-fact").innerHTML = `<b>${f.h}.</b> ${f.t}`;
   $("#atlas-ghost").textContent = c.name;
-  $("#hud-ll").textContent = `${Math.abs(c.lat).toFixed(2)}°${c.lat >= 0 ? "N" : "S"} ${Math.abs(c.lon).toFixed(2)}°${c.lon >= 0 ? "E" : "W"}`;
-  $("#hud-to").textContent = c.city.toUpperCase();
   if (orb) { orb.set({ active: i }); orb.setArc(L.home, c); }
 }
 // The atlas is one screen. Scrolling goes straight past it; to see the countries you step inside the globe
@@ -128,7 +95,7 @@ function buildKitchen() {
   const M = L.michelin;
   $("#stars").innerHTML = M.stars.map(([n, t]) => `<li><span class="st" aria-label="${n} star${n > 1 ? "s" : ""}">${'<i class="ti ti-star-filled" aria-hidden="true"></i>'.repeat(n)}</span><span>${t}</span></li>`).join("");
   $("#facts").innerHTML = M.facts.map(([y, t]) => `<li><b>${y}</b><span>${t}</span></li>`).join("");
-  $("#remy").innerHTML = L.ratatouille.map((t, i) => `<li><span class="n">${String(i + 1).padStart(2, "0")}</span><p>${t}</p></li>`).join("");
+  $("#remy").innerHTML = L.ratatouille.map((t) => `<li><p>${t}</p></li>`).join("");
   const t = $("#table");
   let tx = 0.5, ty = 0.5, x = 0.5, y = 0.5, user = false, idle;
   const move = (e) => {
@@ -331,9 +298,9 @@ function choreograph(orb, parts) {
 }
 
 /* ---------- boot ---------- */
-buildNotes(); buildAtlas(); buildKitchen(); buildLinks(); arena();
+buildAtlas(); buildKitchen(); buildLinks(); arena();
 const drawRidges = ridges(), moveLanes = buildCourts(), paintWriting = buildWriting(), portalP = portal();
-split(); clocks(L.home.tz); cursor(); chapters();
+split(); clocks(L.home.tz);
 const came = arriveWipe();
 
 const orbReady = createOrb({ canvas: $("#orb"), countries: C, photo: L.photo }).catch((err) => { console.warn("Particles unavailable:", err); return null; });

@@ -18,17 +18,7 @@ main > section > * { position: relative; z-index: 2; }
 .hero-top { grid-row: 1; display: flex; flex-direction: column; gap: 10px; }
 .hero-name { font-size: clamp(56px, 7.6vw, 124px); }
 .hero-name .serif-i { color: var(--bone); font-size: 1.04em; }
-.notes { list-style: none; margin: 0; padding: 0; position: absolute !important; inset: 0; z-index: 3 !important; pointer-events: none; }
-.notes li { position: absolute; left: var(--x); top: var(--y); pointer-events: auto; cursor: grab; touch-action: none; user-select: none; animation: noteIn .8s var(--ease) both; animation-delay: var(--d); }
-.notes li:active { cursor: grabbing; }
 @keyframes noteIn { from { opacity: 0; transform: translateY(14px) scale(.9); } }
-.notes .tag { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px 8px 9px; border-radius: 4px 999px 999px 999px; background: var(--c, var(--ember)); color: var(--ember-ink); font: 600 12.5px/1 var(--sans); white-space: nowrap; box-shadow: 0 12px 30px -12px rgba(0, 0, 0, .7); }
-.notes .tag i { font-size: 15px; }
-.notes .ptr { position: absolute; left: -16px; top: -16px; width: 18px; height: 18px; color: var(--c, var(--ember)); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .5)); }
-.notes .sel { position: absolute; inset: -7px; border: 1px solid var(--c, var(--ember)); border-radius: 6px; opacity: 0; transition: opacity .2s; pointer-events: none; }
-.notes li:hover .sel, .notes li.drag .sel { opacity: 1; }
-.notes .sel::before, .notes .sel::after { content: ""; position: absolute; width: 6px; height: 6px; background: var(--bone); border: 1px solid var(--c, var(--ember)); }
-.notes .sel::before { left: -4px; top: -4px; } .notes .sel::after { right: -4px; bottom: -4px; }
 .hero-foot { grid-row: 3; align-self: end; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .lede { max-width: 470px; margin: 0; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.55; color: var(--bone-2); }
 .hero-acts { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -90,7 +80,12 @@ main > section > * { position: relative; z-index: 2; }
 .plates.lit figcaption b { font: 800 clamp(22px, 2.2vw, 34px)/.9 var(--display); font-stretch: 62%; text-transform: uppercase; text-shadow: 0 2px 18px rgba(0, 0, 0, .8); }
 .plates.lit figcaption span { padding: 5px 9px; border-radius: 999px; background: var(--ember); color: var(--ember-ink); font: 600 10.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .table::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle calc(var(--r, 260px) * 1.6) at var(--mx, 50%) var(--my, 50%), rgba(255, 196, 150, .1), transparent 60%); mix-blend-mode: screen; }
-.table { cursor: none; }
+.table { cursor: crosshair; }
+/* phones have no pointer to carry the light, so the whole table is lit */
+@media (hover: none) {
+  .plates.lit { -webkit-mask-image: none; mask-image: none; }
+  .table::after, .hover-only { display: none; }
+}
 /* the critic's corner: Michelin and Ratatouille */
 .critic { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(14px, 2vw, 24px); margin: clamp(18px, 2.4vw, 28px) calc(var(--pad) + 56px) 0 var(--pad); }
 .critic article { position: relative; padding: clamp(24px, 3vw, 44px); border-radius: 22px; overflow: hidden; }
@@ -108,7 +103,7 @@ main > section > * { position: relative; z-index: 2; }
 .remy { background: radial-gradient(110% 80% at 0% 100%, rgba(212, 176, 106, .2), transparent 60%), #13100b; border: 1px solid rgba(212, 176, 106, .3); }
 .remy-q { font-size: clamp(54px, 6.4vw, 118px); line-height: .88; margin: 18px 0 26px; color: var(--gold); }
 .remy-list { display: grid; gap: 0; }
-.remy-list li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+.remy-list li { display: block; padding: 16px 0; border-top: 1px solid var(--line); }
 .remy-list .n { font: 500 11px/1.9 var(--mono); color: var(--gold); letter-spacing: .1em; }
 .remy-list p { margin: 0; color: var(--bone-2); line-height: 1.5; }
 
@@ -184,7 +179,6 @@ main > section > * { position: relative; z-index: 2; }
   .hero { padding-top: 92px; }
   .hero-word span { font-size: 60vw; }
   .hero > .hero-me { top: 128px; bottom: auto; height: min(54vh, 120vw); }
-  .notes .tag { font-size: 11px; padding: 6px 10px 6px 7px; }
   .hero-hint { display: none; }
   .globe-hit { top: 8%; bottom: 46%; left: 6%; right: 6%; }
   .stop-nav { margin-top: 12px; } .stop-nav .keys { display: none; }
@@ -203,6 +197,9 @@ main > section > * { position: relative; z-index: 2; }
   .atlas-ghost { font-size: 40vw; bottom: auto; top: 18vh; }
   .table { height: 120vw; min-height: 460px; }
   .plates { grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(8, 1fr); }
+  /* the Michelin dates become a row you swipe, instead of a long column */
+  .facts { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; scrollbar-width: none; }
+  .facts li { scroll-snap-align: start; }
   .plates figure:nth-child(1) { grid-area: 1 / 1 / 3 / 4; } .plates figure:nth-child(2) { grid-area: 1 / 4 / 3 / 7; }
   .plates figure:nth-child(3) { grid-area: 3 / 1 / 5 / 7; } .plates figure:nth-child(4) { grid-area: 5 / 1 / 7 / 4; }
   .plates figure:nth-child(5) { grid-area: 5 / 4 / 7 / 7; } .plates figure:nth-child(6) { grid-area: 7 / 1 / 9 / 7; }

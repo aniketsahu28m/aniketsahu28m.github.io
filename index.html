@@ -23,21 +23,18 @@
 <body>
   <div class="pre" id="pre" aria-hidden="true">
     <div class="pre-name"><span style="animation-delay:.05s">A</span><span style="animation-delay:.11s">N</span><span style="animation-delay:.17s">I</span><span style="animation-delay:.23s">K</span><span style="animation-delay:.29s">E</span><span style="animation-delay:.35s">T</span><span style="animation-delay:.5s">.</span></div>
-    <div class="pre-meta"><span>Bengaluru · <b>12.97°N</b> 77.59°E</span><span id="pre-count">000</span></div>
+    <div class="pre-meta"><span>Bengaluru</span><span id="pre-count">000</span></div>
   </div>
 
   <canvas class="orb" id="orb" aria-hidden="true"></canvas>
 
   <header class="nav">
     <a class="mark" href="#hello" data-cursor="Top"><span>AS</span><b>Aniket Sahu</b></a>
-    <div class="chap" aria-hidden="true"><b id="chap-num">01</b><span id="chap-name">Hello</span><span class="bar"><i id="chap-bar"></i></span></div>
     <div class="right">
-      <span class="clock">BLR <time data-clock>--:--</time></span>
+      <span class="clock">Bengaluru <time data-clock>--:--</time></span>
       <a class="side" href="work/index.html" data-wipe="The work" data-cursor="Work">Work side <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
     </div>
   </header>
-  <div class="rail rail-l" aria-hidden="true">Aniket Sahu · Bengaluru · 12.97° N 77.59° E · Life side</div>
-  <nav class="rail rail-r" aria-label="Chapters"><ol id="rail-list"></ol></nav>
 
   <main>
     <!-- 01 HELLO: the photo in front of the name; on scroll it breaks into the dots that make the globe -->
@@ -49,7 +46,6 @@
         <p class="k">Hello, I'm</p>
         <h1 class="display hero-name" data-split>Aniket <span class="serif-i">Sahu</span></h1>
       </div>
-      <ul class="notes" id="notes" aria-label="Quick facts"></ul>
       <div class="hero-foot">
         <p class="lede" data-reveal>I write software in Bengaluru. Outside of that I cook, bake, run 10Ks and travel whenever I can. This page is the life side. Keep scrolling and it turns into the work.</p>
         <div class="hero-acts" data-reveal style="--d:.1s">
@@ -63,10 +59,10 @@
     <!-- 02 ATLAS: one screen. The dots become a globe; step inside it to fly to each of the 13 countries -->
     <section class="atlas" id="atlas" data-chapter="02" data-name="Atlas">
       <div class="atlas-pin">
-        <div class="atlas-ghost" id="atlas-ghost" aria-hidden="true">Atlas</div>
+        <div class="atlas-ghost" id="atlas-ghost" aria-hidden="true">Travel</div>
         <button class="globe-hit" id="globe-hit" type="button" aria-label="Step inside the globe" data-cursor="Drag"></button>
         <div class="atlas-intro" id="atlas-intro">
-          <p class="k"><b>(02)</b> The atlas</p>
+          <p class="k">Travel</p>
           <h2 class="display">Thirteen<br>countries,<br><span class="serif-i ember">so far.</span></h2>
           <p class="sub">Every line starts in Bengaluru. Step inside the globe to fly to each one, or drag it to spin it.</p>
           <div class="atlas-acts">
@@ -74,7 +70,7 @@
           </div>
         </div>
         <article class="stop" id="stop" aria-live="polite">
-          <p class="k"><b id="stop-n">01</b> / 13 · <span id="stop-cont">Asia</span></p>
+          <p class="k"><span id="stop-cont">Asia</span></p>
           <h3 class="display stop-name" id="stop-name">India</h3>
           <p class="stop-tag serif-i" id="stop-tag">Spice. Colour. Home.</p>
           <dl class="stop-meta">
@@ -92,7 +88,6 @@
           </div>
         </article>
         <ol class="stop-list" id="stop-list" aria-label="Countries"></ol>
-        <div class="atlas-hud" aria-hidden="true"><span id="hud-ll">22.57°N 88.36°E</span><span>BLR → <b id="hud-to">CCU</b></span></div>
       </div>
     </section>
 
@@ -100,7 +95,7 @@
     <section class="chess" id="chess" data-chapter="03" data-name="Chess">
       <div class="chess-board" id="board" aria-hidden="true"></div>
       <div class="chess-veil" aria-hidden="true"></div>
-      <div class="chess-top"><p class="k"><b>(03)</b> The board <span class="drag-hint">· drag to turn it</span></p><p class="k" id="moves">Bishop's Opening</p></div>
+      <div class="chess-top"><p class="k">The board <span class="drag-hint">· drag to turn it</span></p><p class="k" id="moves">Bishop's Opening</p></div>
       <div class="chess-copy">
         <h2 class="display" data-split>Play<br>against <span class="ember">me.</span></h2>
         <figure class="quote" data-reveal>
@@ -116,9 +111,9 @@
 
     <!-- 04 KITCHEN: a spotlight you move with the mouse -->
     <section class="kitchen" id="kitchen" data-chapter="04" data-name="Kitchen">
-      <div class="sh"><p class="k"><b>(04)</b> The kitchen</p><span class="draft" id="kitchen-draft">Stand-in photos</span></div>
+      <div class="sh"><p class="k">The kitchen</p><span class="draft" id="kitchen-draft">Stand-in photos</span></div>
       <h2 class="display kitchen-h" data-split>An avid <span class="serif-i">cook.</span><br>An aspiring <span class="ember">critic.</span></h2>
-      <p class="kitchen-sub" data-reveal>Cooking is a real passion. I bake cakes, and I cook biryani, pasta, chicken, and Indian and Bengali food. One day I'd like to write about food as a critic. Move the light over the table.</p>
+      <p class="kitchen-sub" data-reveal>Cooking is a real passion. I bake cakes, and I cook biryani, pasta, chicken, and Indian and Bengali food. One day I'd like to write about food as a critic. <span class="hover-only">Move the light over the table.</span></p>
       <div class="table" id="table" data-cursor="Look">
         <div class="plates dim" id="plates-dim" aria-hidden="true"></div>
         <div class="plates lit" id="plates-lit"></div>
@@ -141,7 +136,7 @@
     <!-- 05 ENDURANCE -->
     <section class="endure" id="endure" data-chapter="05" data-name="Endurance">
       <div class="endure-pin">
-        <div class="sh"><p class="k"><b>(05)</b> Endurance</p><p class="k" id="ride-km">0 km</p></div>
+        <div class="sh"><p class="k">Endurance</p><p class="k" id="ride-km">0 km</p></div>
         <canvas class="ridges" id="ridges" aria-hidden="true"></canvas>
         <div class="endure-copy">
           <h2 class="display"><span class="big10" id="big10">10K</span></h2>
@@ -159,7 +154,7 @@
 
     <!-- 06 COURTS: giant moving words -->
     <section class="courts" id="courts" data-chapter="06" data-name="Sport">
-      <div class="sh"><p class="k"><b>(06)</b> What I play</p></div>
+      <div class="sh"><p class="k">What I play</p></div>
       <div class="lanes" id="lanes" aria-hidden="true"></div>
       <ul class="sport-cards" id="sport-cards"></ul>
     </section>
@@ -174,7 +169,7 @@
       </svg>
       <div class="canvas-paint" id="paint-bg" aria-hidden="true"></div>
       <div class="writing-in">
-        <div class="sh"><p class="k"><b>(07)</b> Writing</p><span class="draft">Coming soon</span></div>
+        <div class="sh"><p class="k">Writing</p><span class="draft">Coming soon</span></div>
         <h2 class="display" data-split>Field <span class="serif-i">notes.</span></h2>
         <p class="writing-sub" data-reveal>Coming next: a Substack, journals, a travel blog and short documentaries, all from the trips.</p>
         <ul class="notes-grid" id="writing-list"></ul>
@@ -184,7 +179,7 @@
     <!-- 08 PORTAL: the dots fold into a brain and the work page opens -->
     <section class="portal" id="portal" data-chapter="08" data-name="The work">
       <div class="portal-pin">
-        <p class="k"><b>(08)</b> Now, the work</p>
+        <p class="k">Now, the work</p>
         <h2 class="display portal-h" id="portal-h"><span>The</span> <span>work</span> <span class="ember">side</span></h2>
         <p class="portal-sub">AI agents, an agentic clipping engine, a market-making engine, 5G security research at Samsung.</p>
         <div class="portal-go">
@@ -228,7 +223,6 @@
     </div>
   </dialog>
 
-  <div class="cur" id="cur" aria-hidden="true"><div class="ring"><span></span></div><div class="dot"></div></div>
   <div class="wipe" id="wipe" aria-hidden="true"><b>The work</b></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
