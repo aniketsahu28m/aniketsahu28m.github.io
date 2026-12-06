@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aniket Sahu</title>
+  <meta name="description" content="Aniket Sahu. Thirteen countries, a chess bot you can play, what I cook, the 10Ks I run, and then the work.">
+  <meta name="theme-color" content="#0c0b0a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23FF4B1F'/%3E%3Ctext x='16' y='21' font-family='Arial Narrow,Arial' font-weight='800' font-size='13' fill='%231C0702' text-anchor='middle'%3EAS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="assets/site.css?v=1">
+  <link rel="stylesheet" href="assets/life.css?v=1">
+  <link rel="stylesheet" href="chess/chess.css?v=1">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <div class="pre" id="pre" aria-hidden="true">
+    <div class="pre-name"><span style="animation-delay:.05s">A</span><span style="animation-delay:.11s">N</span><span style="animation-delay:.17s">I</span><span style="animation-delay:.23s">K</span><span style="animation-delay:.29s">E</span><span style="animation-delay:.35s">T</span><span style="animation-delay:.5s">.</span></div>
+    <div class="pre-meta"><span>Bengaluru · <b>12.97°N</b> 77.59°E</span><span id="pre-count">000</span></div>
+  </div>
+
+  <canvas class="orb" id="orb" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="mark" href="#hello" data-cursor="Top"><span>AS</span><b>Aniket Sahu</b></a>
+    <div class="chap" aria-hidden="true"><b id="chap-num">01</b><span id="chap-name">Hello</span><span class="bar"><i id="chap-bar"></i></span></div>
+    <div class="right">
+      <span class="clock">BLR <time data-clock>--:--</time></span>
+      <a class="side" href="work/index.html" data-wipe="The work" data-cursor="Work">Work side <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+  </header>
+  <div class="rail rail-l" aria-hidden="true">Aniket Sahu · Bengaluru · 12.97° N 77.59° E · Life side</div>
+  <nav class="rail rail-r" aria-label="Chapters"><ol id="rail-list"></ol></nav>
+
+  <main>
+    <!-- 01 HELLO: the photo in front of the name; on scroll it breaks into the dots that make the globe -->
+    <section class="hero" id="hello" data-chapter="01" data-name="Hello">
+      <div class="hero-word" aria-hidden="true"><span>SAHU</span></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <figure class="hero-me" id="hero-me"><img id="me" src="assets/me.webp" alt="Aniket Sahu in a dark suit, tie and glasses, smiling" width="918" height="1262" fetchpriority="high"></figure>
+      <div class="hero-top">
+        <p class="k">Hello, I'm</p>
+        <h1 class="display hero-name" data-split>Aniket <span class="serif-i">Sahu</span></h1>
+      </div>
+      <ul class="notes" id="notes" aria-label="Quick facts"></ul>
+      <div class="hero-foot">
+        <p class="lede" data-reveal>I write software in Bengaluru. Outside of that I cook, bake, run 10Ks and travel whenever I can. This page is the life side. Keep scrolling and it turns into the work.</p>
+        <div class="hero-acts" data-reveal style="--d:.1s">
+          <a class="btn hot" href="#atlas" data-cursor="Fly">Start with the travel <i class="ti ti-arrow-down" aria-hidden="true"></i></a>
+          <a class="btn" href="work/index.html" data-wipe="The work" data-cursor="Work">Straight to the work <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <p class="hero-hint k" aria-hidden="true">Scroll down. The photo turns into the globe.</p>
+    </section>
+
+    <!-- 02 ATLAS: one screen. The dots become a globe; step inside it to fly to each of the 13 countries -->
+    <section class="atlas" id="atlas" data-chapter="02" data-name="Atlas">
+      <div class="atlas-pin">
+        <div class="atlas-ghost" id="atlas-ghost" aria-hidden="true">Atlas</div>
+        <button class="globe-hit" id="globe-hit" type="button" aria-label="Step inside the globe" data-cursor="Drag"></button>
+        <div class="atlas-intro" id="atlas-intro">
+          <p class="k"><b>(02)</b> The atlas</p>
+          <h2 class="display">Thirteen<br>countries,<br><span class="serif-i ember">so far.</span></h2>
+          <p class="sub">Every line starts in Bengaluru. Step inside the globe to fly to each one, or drag it to spin it.</p>
+          <div class="atlas-acts">
+            <button class="btn hot" type="button" data-explore data-cursor="Enter"><i class="ti ti-world" aria-hidden="true"></i>Step inside the globe</button>
+          </div>
+        </div>
+        <article class="stop" id="stop" aria-live="polite">
+          <p class="k"><b id="stop-n">01</b> / 13 · <span id="stop-cont">Asia</span></p>
+          <h3 class="display stop-name" id="stop-name">India</h3>
+          <p class="stop-tag serif-i" id="stop-tag">Spice. Colour. Home.</p>
+          <dl class="stop-meta">
+            <div><dt>City</dt><dd id="stop-city">Kolkata</dd></div>
+            <div><dt>Local time</dt><dd id="stop-time">--:--</dd></div>
+            <div><dt>From Bengaluru</dt><dd id="stop-km">0 km</dd></div>
+          </dl>
+          <div class="stop-photos" id="stop-photos"></div>
+          <p class="stop-fact" id="stop-fact"></p>
+          <div class="stop-nav">
+            <button class="btn round" type="button" data-go="-1" aria-label="Previous country" data-cursor="Back"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>
+            <button class="btn round hot" type="button" data-go="1" aria-label="Next country" data-cursor="Next"><i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+            <button class="btn" type="button" data-exit data-cursor="Out">Step out <i class="ti ti-x" aria-hidden="true"></i></button>
+            <span class="k keys">← → to fly · Esc to step out</span>
+          </div>
+        </article>
+        <ol class="stop-list" id="stop-list" aria-label="Countries"></ol>
+        <div class="atlas-hud" aria-hidden="true"><span id="hud-ll">22.57°N 88.36°E</span><span>BLR → <b id="hud-to">CCU</b></span></div>
+      </div>
+    </section>
+
+    <!-- 03 CHESS -->
+    <section class="chess" id="chess" data-chapter="03" data-name="Chess">
+      <div class="chess-board" id="board" aria-hidden="true"></div>
+      <div class="chess-veil" aria-hidden="true"></div>
+      <div class="chess-top"><p class="k"><b>(03)</b> The board <span class="drag-hint">· drag to turn it</span></p><p class="k" id="moves">Bishop's Opening</p></div>
+      <div class="chess-copy">
+        <h2 class="display" data-split>Play<br>against <span class="ember">me.</span></h2>
+        <figure class="quote" data-reveal>
+          <blockquote>“Tactics is knowing what to do when there is something to do. <em>Strategy</em> is knowing what to do when there is nothing to do.”</blockquote>
+          <figcaption class="k">Savielly Tartakower</figcaption>
+        </figure>
+        <div class="chess-acts" data-reveal style="--d:.1s">
+          <button class="btn hot" type="button" data-arena data-cursor="Play"><i class="ti ti-chess-knight" aria-hidden="true"></i>Play against Aniket</button>
+          <span class="k" id="bot-line">Chess engine at club strength. My own openings go in next.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 KITCHEN: a spotlight you move with the mouse -->
+    <section class="kitchen" id="kitchen" data-chapter="04" data-name="Kitchen">
+      <div class="sh"><p class="k"><b>(04)</b> The kitchen</p><span class="draft" id="kitchen-draft">Stand-in photos</span></div>
+      <h2 class="display kitchen-h" data-split>An avid <span class="serif-i">cook.</span><br>An aspiring <span class="ember">critic.</span></h2>
+      <p class="kitchen-sub" data-reveal>Cooking is a real passion. I bake cakes, and I cook biryani, pasta, chicken, and Indian and Bengali food. One day I'd like to write about food as a critic. Move the light over the table.</p>
+      <div class="table" id="table" data-cursor="Look">
+        <div class="plates dim" id="plates-dim" aria-hidden="true"></div>
+        <div class="plates lit" id="plates-lit"></div>
+      </div>
+      <div class="critic">
+        <article class="guide" data-reveal>
+          <p class="k"><b>The Michelin Guide</b> · a favourite</p>
+          <h3 class="display">Worth a <span class="serif-i">special journey.</span></h3>
+          <ol class="stars" id="stars"></ol>
+          <ol class="facts" id="facts"></ol>
+        </article>
+        <article class="remy" data-reveal style="--d:.1s">
+          <p class="k"><b>Little thoughts</b> · from Ratatouille</p>
+          <p class="remy-q display">“Anyone <span class="serif-i">can</span> cook.”</p>
+          <ol class="remy-list" id="remy"></ol>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05 ENDURANCE -->
+    <section class="endure" id="endure" data-chapter="05" data-name="Endurance">
+      <div class="endure-pin">
+        <div class="sh"><p class="k"><b>(05)</b> Endurance</p><p class="k" id="ride-km">0 km</p></div>
+        <canvas class="ridges" id="ridges" aria-hidden="true"></canvas>
+        <div class="endure-copy">
+          <h2 class="display"><span class="big10" id="big10">10K</span></h2>
+          <div class="runs">
+            <div data-reveal><span class="k">10 km</span><b class="display" id="tenk">1:17</b><span class="u">hours</span></div>
+            <div data-reveal style="--d:.08s"><span class="k">A usual 10K</span><b class="display">1:00<small>–</small>1:15</b><span class="u">regular runner</span></div>
+            <div data-reveal style="--d:.16s"><span class="k">Longest ride</span><b class="display ember">200</b><span class="u">km · Kudremukh</span></div>
+          </div>
+          <p class="endure-next" data-reveal><span>Aspiring</span> <b>HYROX champion</b> <span>and</span> <b>Ironman.</b></p>
+          <p class="endure-line" data-reveal>Until then: regular 10Ks, and a 200 km ride through the Kudremukh ghats.</p>
+          <p class="k ridge-note">The ridges are drawn, not mapped.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 COURTS: giant moving words -->
+    <section class="courts" id="courts" data-chapter="06" data-name="Sport">
+      <div class="sh"><p class="k"><b>(06)</b> What I play</p></div>
+      <div class="lanes" id="lanes" aria-hidden="true"></div>
+      <ul class="sport-cards" id="sport-cards"></ul>
+    </section>
+
+    <!-- 07 WRITING -->
+    <section class="writing" id="writing" data-chapter="07" data-name="Writing">
+      <svg class="paint-defs" width="0" height="0" aria-hidden="true">
+        <filter id="paint" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence id="paint-turb" type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="4" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </svg>
+      <div class="canvas-paint" id="paint-bg" aria-hidden="true"></div>
+      <div class="writing-in">
+        <div class="sh"><p class="k"><b>(07)</b> Writing</p><span class="draft">Coming soon</span></div>
+        <h2 class="display" data-split>Field <span class="serif-i">notes.</span></h2>
+        <p class="writing-sub" data-reveal>Coming next: a Substack, journals, a travel blog and short documentaries, all from the trips.</p>
+        <ul class="notes-grid" id="writing-list"></ul>
+      </div>
+    </section>
+
+    <!-- 08 PORTAL: the dots fold into a brain and the work page opens -->
+    <section class="portal" id="portal" data-chapter="08" data-name="The work">
+      <div class="portal-pin">
+        <p class="k"><b>(08)</b> Now, the work</p>
+        <h2 class="display portal-h" id="portal-h"><span>The</span> <span>work</span> <span class="ember">side</span></h2>
+        <p class="portal-sub">AI agents, an agentic clipping engine, a market-making engine, 5G security research at Samsung.</p>
+        <div class="portal-go">
+          <div class="meter" aria-hidden="true"><i id="portal-meter"></i></div>
+          <p class="k" id="portal-hint">Keep scrolling to go in</p>
+          <a class="btn hot" href="work/index.html" data-wipe="The work" data-cursor="Enter">Open the work side <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="portal-foot">
+          <span class="k">Bengaluru <time data-clock>--:--</time></span>
+          <span class="pills small" id="life-links"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- full-screen chess game -->
+  <dialog class="arena" id="arena" aria-label="Play against Aniket">
+    <div class="arena-top">
+      <span class="k">The match</span>
+      <b class="display">Play against <span class="ember">Aniket</span></b>
+      <button class="btn" type="button" data-arena-close><i class="ti ti-x" aria-hidden="true"></i>Close</button>
+    </div>
+    <div class="play" id="play-board">
+      <div class="pb-wrap"><div class="pboard" id="pboard" role="grid" aria-label="Chessboard"></div></div>
+      <aside class="pside">
+        <div class="opp">
+          <span class="opp-av">AS</span>
+          <div><b>Aniket</b><span id="opp-sub">bot · warming up</span></div>
+          <span class="opp-dot" id="opp-dot" aria-hidden="true"></span>
+        </div>
+        <p class="pstatus" id="pstatus" aria-live="polite">Loading the engine…</p>
+        <p class="pthink" id="pthink"></p>
+        <ol class="pmoves" id="pmoves" aria-label="Moves"></ol>
+        <div class="pbtns">
+          <button class="btn hot" type="button" data-new="w"><i class="ti ti-chess-king" aria-hidden="true"></i>Play white</button>
+          <button class="btn" type="button" data-new="b"><i class="ti ti-chess" aria-hidden="true"></i>Play black</button>
+          <button class="btn" type="button" id="presign"><i class="ti ti-flag" aria-hidden="true"></i>Resign</button>
+        </div>
+        <p class="pnote" id="pnote"></p>
+      </aside>
+    </div>
+  </dialog>
+
+  <div class="cur" id="cur" aria-hidden="true"><div class="ring"><span></span></div><div class="dot"></div></div>
+  <div class="wipe" id="wipe" aria-hidden="true"><b>The work</b></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="life.js?v=11"></script>
+  <script src="chess/chessbot.js?v=1"></script>
+  <script type="module" src="assets/life-page.js?v=1"></script>
+  <script type="module" src="chess/board3d.js?v=1"></script>
+  <script type="module" src="chess/play.js?v=1"></script>
+</body>
+</html>
