@@ -269,6 +269,9 @@ function run() {
   if (reduced) { frame(); new ResizeObserver(frame).observe(host); return; }
   renderer.setAnimationLoop(() => { if (visible && !document.hidden) frame(); });
   section.classList.add("gl-ready");
+  // build the board's shaders while the page is idle, so the first look at it doesn't stall the scroll from the globe
+  const warm = () => { renderer.compile(scene, camera); composer ? composer.render() : renderer.render(scene, camera); };
+  (window.requestIdleCallback || ((f) => setTimeout(f, 1200)))(warm, { timeout: 3000 });
 }
 
 try { run(); } catch (err) { section.classList.add("no-gl"); console.warn("3D board unavailable:", err); }

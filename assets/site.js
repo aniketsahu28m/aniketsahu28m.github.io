@@ -45,6 +45,20 @@ export function cursor() {
   })();
 }
 
+/* soft, gliding scroll for a mouse or trackpad; phones keep their own native scrolling */
+export async function smooth() {
+  if (!fine || reduced) return null;
+  try {
+    const { default: Lenis } = await import("https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.mjs");
+    window.lenis = new Lenis({ lerp: 0.085, anchors: true, autoRaf: true, prevent: (n) => !!n.closest?.("dialog, [data-lenis-prevent]") });
+    return window.lenis;
+  } catch { return null; }
+}
+export function glideTo(top) {
+  if (window.lenis) window.lenis.scrollTo(top, { duration: 1.3 });
+  else scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
+}
+
 /* split a heading into words and letters that rise in */
 export function split(root = document) {
   $$("[data-split]", root).forEach((h) => {

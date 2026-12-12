@@ -1,6 +1,6 @@
 // Page 1, the life side: the particle portrait turns into a globe, embers, then a brain,
 // while the sections scroll past. Data comes from life.js (window.LIFE).
-import { $, $$, reduced, fine, clamp, preloader, split, reveals, clocks, copyEmail, wipeTo, arriveWipe } from "./site.js";
+import { $, $$, reduced, fine, clamp, preloader, split, reveals, clocks, copyEmail, wipeTo, arriveWipe, smooth, glideTo } from "./site.js";
 import { createOrb } from "./orb.js";
 
 const L = window.LIFE, IMG = window.IMG, C = L.countries;
@@ -54,7 +54,7 @@ function explore(i) {
   if (Math.abs(r.top) > 4) {
     // while the page glides to the globe, don't treat the scroll as leaving it
     atlasState.settling = performance.now() + 1400;
-    scrollTo({ top: scrollY + r.top, behavior: reduced ? "auto" : "smooth" });
+    glideTo(scrollY + r.top);
   }
 }
 function stepOut() {
@@ -152,9 +152,12 @@ function ridges() {
       }
       if (j === route) {
         const n = Math.max(1, Math.floor(pts.length * p));
-        g.save(); g.shadowColor = "rgba(255,75,31,.9)"; g.shadowBlur = 14;
+        // the glow is a wide faint stroke under the line; canvas shadowBlur was too slow to redraw on every scroll frame
+        g.save(); g.lineJoin = g.lineCap = "round";
         g.beginPath(); g.moveTo(pts[0][0], pts[0][1] - 1);
         for (let k = 1; k < n; k++) g.lineTo(pts[k][0], pts[k][1] - 1);
+        g.strokeStyle = "rgba(255,75,31,.18)"; g.lineWidth = 12; g.stroke();
+        g.strokeStyle = "rgba(255,75,31,.35)"; g.lineWidth = 6; g.stroke();
         g.strokeStyle = "#ff4b1f"; g.lineWidth = 2.6; g.stroke();
         const [hx, hy] = pts[n - 1];
         g.beginPath(); g.arc(hx, hy - 1, 5, 0, Math.PI * 2); g.fillStyle = "#fff"; g.fill();
@@ -195,16 +198,10 @@ function buildCourts() {
 function buildWriting() {
   const bg = C.find((c) => c.name === "Switzerland") || C[0];
   $("#paint-bg").style.backgroundImage = `url(${IMG(bg.hero, 1800)})`;
-  $("#writing-list").innerHTML = L.writing.map((w, k) => `<li data-reveal style="--d:${k * 0.07}s"><div><span class="k"><b>0${k + 1}</b> ${w.kind}</span><h3>${w.title}</h3><p>${w.line}</p></div>${w.href ? `<a href="${w.href}" target="_blank" rel="noopener">Read it <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>` : `<span class="soon">Coming soon</span>`}</li>`).join("");
-  const sec = $("#writing"), paint = $("#paint-bg"), turb = $("#paint-turb");
-  let t = 0;
-  return () => {
-    const r = sec.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return;
-    const p = clamp((innerHeight - r.top) / (innerHeight + r.height));
-    paint.style.setProperty("--wp", p.toFixed(3));
-    if (!reduced) { t += 1; if (t % 3 === 0) turb.setAttribute("baseFrequency", `${(0.012 + Math.sin(p * 6) * 0.002).toFixed(4)} ${(0.03 + Math.cos(p * 5) * 0.004).toFixed(4)}`); }
-  };
+  $("#writing-list").innerHTML = L.writing.map((w, k) => `<li data-reveal style="--d:${k * 0.07}s"><div><span class="k">${w.kind}</span><h3>${w.title}</h3><p>${w.line}</p></div>${w.href ? `<a href="${w.href}" target="_blank" rel="noopener">Read it <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>` : `<span class="soon">Coming soon</span>`}</li>`).join("");
+  // the painted background is drawn once and then left still: re-running the distortion filter on every frame was the
+  // main cause of stutter on this page
+  return () => {};
 }
 
 /* ---------- links ---------- */
@@ -298,7 +295,7 @@ function choreograph(orb, parts) {
 }
 
 /* ---------- boot ---------- */
-buildAtlas(); buildKitchen(); buildLinks(); arena();
+smooth(); buildAtlas(); buildKitchen(); buildLinks(); arena();
 const drawRidges = ridges(), moveLanes = buildCourts(), paintWriting = buildWriting(), portalP = portal();
 split(); clocks(L.home.tz);
 const came = arriveWipe();

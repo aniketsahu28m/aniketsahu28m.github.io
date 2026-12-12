@@ -289,7 +289,7 @@ export async function createOrb({ canvas, countries = [], photo = "", initial = 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const N = small ? 8000 : 18000;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75));
   renderer.setClearColor(0x000000, 0);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 60);

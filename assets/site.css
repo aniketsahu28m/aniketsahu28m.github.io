@@ -40,7 +40,7 @@ body::after { content: ""; position: fixed; inset: -50%; z-index: 90; pointer-ev
 .outline { color: transparent; -webkit-text-stroke: 1.2px rgba(239, 232, 220, .55); }
 
 /* buttons */
-.btn { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--line); background: rgba(12, 11, 10, .4); color: var(--bone); text-decoration: none; font: 500 14px/1 var(--sans); cursor: pointer; transition: background .25s, color .25s, border-color .25s, transform .25s var(--ease); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--line); background: rgba(12, 11, 10, .62); color: var(--bone); text-decoration: none; font: 500 14px/1 var(--sans); cursor: pointer; transition: background .25s, color .25s, border-color .25s, transform .25s var(--ease); }
 .btn:hover { border-color: var(--bone); transform: translateY(-2px); }
 .btn.hot { background: var(--ember); border-color: var(--ember); color: var(--ember-ink); }
 .btn.hot:hover { background: var(--bone); border-color: var(--bone); }
@@ -140,3 +140,8 @@ body::after { content: ""; position: fixed; inset: -50%; z-index: 90; pointer-ev
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   body::after { animation: none; }
 }
+
+/* smooth scrolling (Lenis) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }

@@ -1,5 +1,5 @@
 // Page 2, the work side. Content comes from data.js (window.WORK).
-import { $, $$, reduced, fine, clamp, preloader, cursor, split, reveals, clocks, chapters, copyEmail, wipeTo, arriveWipe } from "../assets/site.js";
+import { $, $$, reduced, fine, clamp, preloader, cursor, split, reveals, clocks, chapters, copyEmail, wipeTo, arriveWipe, smooth } from "../assets/site.js";
 import { createOrb } from "../assets/orb.js";
 import * as demos from "./demos.js";
 
@@ -228,7 +228,7 @@ function choreograph(orb) {
 /* ---------- boot ---------- */
 intro(); flagship(); rest(); agents();
 const stackFx = systems(), ringFx = carousel(), expFx = experience();
-split(); clocks(W.tz); cursor(); chapters();
+smooth(); split(); clocks(W.tz); cursor(); chapters();
 const came = arriveWipe();
 const orbReady = createOrb({ canvas: $("#orb"), initial: { morph: 2, rotY: 1.25, rotX: 0.18, x: small() ? 0 : 1.75, y: small() ? 1 : 0.05, scale: small() ? 0.62 : 1 } }).catch((err) => { console.warn("Particles unavailable:", err); return null; });
 const loaded = came ? Promise.resolve() : preloader(orbReady, 1100);
